@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel PintsLar — área do Gustavo</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjQzQ1MzJFIiBkPSJNNjAgNkMzNCA2IDE0IDI2IDE0IDUxYzAgMzQgNDYgNjMgNDYgNjNzNDYtMjkgNDYtNjNDMTA2IDI2IDg2IDYgNjAgNnoiLz4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNjAgMzAgMzQgNTNoOHYyN2gxNVY2M2g2djE3aDE1VjUzaDhMNjAgMzB6Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1MiIgcj0iNC41IiBmaWxsPSIjQzQ1MzJFIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+<style>
+:root{--terra:#C4532E;--terra-esc:#9E3F20;--texto:#111;--cinza:#5F5F5F;--fundo:#fff;--superficie:#EFEFEF;--borda:#E2E2E2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+a{color:var(--terra-esc)}button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:24px;background:var(--terra);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
+button.secundario,.btn.secundario{background:var(--superficie);color:var(--texto)}
+button:hover,.btn:hover{filter:brightness(1.06)}:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.anuncio{background:var(--terra);color:#fff;text-align:center;font-weight:600;padding:8px 16px;font-size:.92rem}
+.topo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--borda);position:sticky;top:0;background:#fff;z-index:5}
+.marca{display:inline-flex;align-items:center;gap:8px;font-size:1.4rem;font-weight:800;color:var(--texto);text-decoration:none}
+.marca em{font-style:normal;color:var(--terra)}
+.topo nav{display:flex;flex-wrap:wrap;gap:6px}.topo nav a{padding:10px 14px;border-radius:24px;text-decoration:none;color:var(--texto);font-weight:600;min-height:44px;display:inline-flex;align-items:center}.topo nav a:hover{background:var(--superficie)}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 96px}
+.hero{text-align:center;padding:40px 0 20px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.02em;margin:.2em 0}.hero p{color:var(--cinza);font-size:1.12rem;max-width:640px;margin:0 auto 24px}
+.destaque{color:var(--terra)}.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.busca{max-width:560px;margin:20px auto 4px}.busca input{border-radius:24px;padding:0 22px;min-height:52px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}.chip{min-height:44px;padding:0 18px;border-radius:24px;background:var(--superficie);color:var(--texto);font-weight:600}.chip.ativo{background:var(--terra);color:#fff}
+.confianca{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0;color:var(--cinza);font-weight:600}
+.confianca span{background:var(--superficie);border-radius:24px;padding:8px 16px}
+.masonry{columns:2;column-gap:16px;margin:20px 0}
+@media(min-width:640px){.masonry{columns:3}}@media(min-width:960px){.masonry{columns:4}}
+.pin-card{break-inside:avoid;margin:0 0 16px;border:1px solid var(--borda);border-radius:16px;overflow:hidden;background:#fff}
+.pin-card img{width:100%;display:block}
+.pin-card .corpo{padding:14px 16px}.pin-card h3{margin:0 0 6px;font-size:1rem}
+.pin-card .preco{font-size:1.2rem;font-weight:800}.pin-card .cat{color:var(--cinza);font-size:.85rem;font-weight:600}
+.pin-card .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pin-card .acoes .btn,.pin-card .acoes button{min-height:44px;padding:0 18px;font-size:.92rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0}
+.cartao{border:1px solid var(--borda);border-radius:16px;padding:20px;background:#fff}.cartao h3{margin-top:0}
+form{display:grid;gap:14px;max-width:560px}label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{min-height:48px;padding:10px 14px;border:1px solid var(--borda);border-radius:12px;font:inherit;width:100%}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--borda);vertical-align:top}
+.aviso{background:#FFF4EC;border:1px solid #F0C9AE;border-radius:16px;padding:16px 20px;margin:16px 0}
+.vazio{text-align:center;color:var(--cinza);border:1px dashed var(--borda);border-radius:16px;padding:40px 20px;margin:20px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.kpi{background:var(--superficie);border-radius:16px;padding:20px}.kpi b{font-size:1.6rem;display:block}
+.produto-topo{display:grid;gap:20px}@media(min-width:760px){.produto-topo{grid-template-columns:1fr 1fr}}
+.produto-topo img{width:100%;border-radius:16px;border:1px solid var(--borda)}
+.preco-grande{font-size:2rem;font-weight:800}
+.flutuante{position:fixed;left:16px;right:16px;bottom:16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media(min-width:760px){.flutuante{display:none}}
+.rodape{border-top:1px solid var(--borda);color:var(--cinza);padding:24px 20px;text-align:center;font-size:.92rem}
+@media (prefers-reduced-motion:no-preference){main{animation:entra .35s ease both}@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+/* Design PintsLar (skill pintslar_design_sites: frontend-design + ui-ux-pro-max)
+   Tokens: terracota #C4532E (ousadia concentrada), branco/preto/cinza,
+   pílulas, cartões raio 16-24, títulos tracking apertado, 1 animação. */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:56px 20px 36px;background:linear-gradient(180deg,#FFF7F1,#fff 78%)}
+.hero-pin{position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:var(--terra);opacity:.14;pointer-events:none}
+.hero-pin::after{content:"";position:absolute;inset:64px;border-radius:50%;background:#fff}
+.hero-selo{display:inline-block;background:#fff;border:1.5px solid var(--terra);color:var(--terra-esc);font-weight:700;border-radius:24px;padding:6px 16px;margin:0 0 14px;font-size:.9rem}
+.hero h1{font-weight:800;max-width:14ch;margin-left:auto;margin-right:auto}
+.chip{transition:background .15s,color .15s}
+.chip:active,button:active,.btn:active{transform:scale(.98)}
+.pin-card{transition:transform .18s,box-shadow .18s}
+@media(hover:hover){.pin-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(17,17,17,.10)}}
+.pin-card img{aspect-ratio:4/5;object-fit:cover;background:var(--superficie)}
+.confianca span{border:1px solid var(--borda)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:400px){.hero{padding:40px 14px 28px}.topo{padding:10px 14px}main{padding:18px 14px 96px}}
+
+/* Rotação de produtos em destaque (início da home, pedido do Gustavo) */
+.rotacao{position:relative;margin:20px 0 8px;border:1px solid var(--borda);border-radius:24px;background:#fff;overflow:hidden}
+.rotacao-janela{overflow:hidden}
+.rotacao-trilho{display:flex;transition:transform .45s ease}
+.rotacao-slide{flex:0 0 100%;display:grid;gap:0;min-width:0}
+@media(min-width:700px){.rotacao-slide{grid-template-columns:1fr 1fr}}
+.rotacao-slide img{width:100%;height:100%;min-height:220px;max-height:360px;object-fit:cover;display:block;background:var(--superficie)}
+.rotacao-sem-foto{min-height:220px;background:linear-gradient(135deg,#FFF4EC,var(--superficie))}
+.rotacao-corpo{padding:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.rotacao-corpo .cat{color:var(--terra-esc);font-weight:700;font-size:.88rem}
+.rotacao-corpo h3{margin:0;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;line-height:1.15}
+.rotacao-corpo p{margin:0;color:var(--cinza)}
+.rotacao-corpo .preco{font-size:1.6rem;font-weight:800;color:var(--texto)}
+.rotacao-corpo .btn{margin-top:10px}
+.rotacao-seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#fff;color:var(--terra-esc);border:1.5px solid var(--borda);font-size:1.6rem;line-height:1;box-shadow:0 4px 14px rgba(17,17,17,.12);z-index:2}
+.rotacao-seta.anterior{left:10px}.rotacao-seta.proxima{right:10px}
+.rotacao-seta:active{transform:translateY(-50%) scale(.96)}
+.rotacao-indicadores{display:flex;justify-content:center;gap:2px;padding:6px 8px 10px;flex-wrap:wrap}
+.rotacao-ponto{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;position:relative}
+.rotacao-ponto::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:var(--borda);transform:translate(-50%,-50%)}
+.rotacao-ponto.ativo::after{background:var(--terra);width:26px;border-radius:24px}
+.rotacao-vazia{text-align:center;color:var(--cinza);padding:28px 20px}
+.rotacao-vazia h2{color:var(--texto);margin:0 0 8px}
+@media(max-width:699px){.rotacao-slide img{min-height:200px;max-height:280px}.rotacao-corpo{padding:18px 20px 22px}}
+@media (prefers-reduced-motion:reduce){.rotacao-trilho{transition:none}}
+
+/* Rodapé estilo marketplace brasileiro, identidade PintsLar */
+.rodape{border-top:0;padding:0;text-align:left;background:#fff}
+.rodape-confianca{display:grid;gap:14px;max-width:1080px;margin:0 auto;padding:26px 20px;border-top:1px solid var(--borda)}
+@media(min-width:760px){.rodape-confianca{grid-template-columns:repeat(3,1fr)}}
+.selo{display:flex;gap:12px;align-items:flex-start}
+.selo-icone{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#FFF4EC;color:var(--terra);display:inline-flex;align-items:center;justify-content:center}
+.selo strong{display:block;color:var(--texto)}
+.selo span span{color:var(--cinza);font-size:.9rem}
+.rodape-colunas{display:grid;gap:26px;max-width:1080px;margin:0 auto;padding:28px 20px;background:#FAFAFA;border-top:1px solid var(--borda)}
+@media(min-width:760px){.rodape-colunas{grid-template-columns:repeat(4,1fr)}}
+.rodape-colunas h2,.rodape-pagamentos h2{font-size:1rem;margin:0 0 12px;color:var(--texto)}
+.rodape-colunas nav a{display:flex;align-items:center;min-height:44px;color:var(--cinza);text-decoration:none;font-weight:500}
+.rodape-colunas nav a:hover{color:var(--terra-esc);text-decoration:underline}
+.rodape-news p{color:var(--cinza);margin:0 0 12px}
+#form-newsletter{display:flex;gap:8px;max-width:none}
+#form-newsletter input{flex:1;min-width:0;border-radius:24px;padding:0 18px}
+#form-newsletter button{min-height:48px;padding:0 20px;white-space:nowrap}
+.rodape-news-ok{color:var(--terra-esc);font-weight:700}
+.rede-social{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--texto);font-weight:700;text-decoration:none}
+.rede-pino{width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--terra);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.rede-pino{font-size:1rem}
+.rodape-pagamentos{max-width:1080px;margin:0 auto;padding:24px 20px;border-top:1px solid var(--borda)}
+.pagamentos{display:flex;gap:10px;flex-wrap:wrap}
+.pagamento{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--borda);border-radius:12px;padding:10px 16px;font-weight:700;color:var(--texto);background:#fff;min-height:44px}
+.pagamento i{width:22px;height:22px;flex:0 0 22px;position:relative}
+.pagamento.pix i{background:#32BCAD;transform:rotate(45deg);border-radius:5px;width:17px;height:17px;flex-basis:17px;margin:0 3px}
+.pagamento.cartao i{border:2px solid var(--terra);border-radius:4px;height:16px}
+.pagamento.cartao i::after{content:"";position:absolute;left:0;right:0;top:4px;height:4px;background:var(--terra)}
+.pagamento.boleto i{background:repeating-linear-gradient(90deg,var(--texto) 0 2px,#fff 2px 5px);border:1px solid var(--borda);border-radius:3px;height:18px}
+.rodape-pagamentos p{color:var(--cinza);font-size:.9rem;margin:12px 0 0}
+.rodape-final{background:var(--texto);color:#EDEDED;padding:22px 20px;text-align:center}
+.rodape-final p{margin:4px auto;max-width:820px}
+.rodape-final strong{color:#fff}
+.rodape-fiscal{color:#BDBDBD;font-size:.88rem}
+.pagina-texto{max-width:680px;color:#333}
+.pagina-texto li{margin:8px 0}
+
+</style>
+<style>
+/* Só o painel carrega este CSS. */
+.login{display:grid;place-items:center;padding:32px 0}
+.login-card{width:100%;max-width:440px;border:1px solid var(--borda);border-radius:24px;padding:32px 28px;background:#fff;box-shadow:0 16px 40px rgba(17,17,17,.08)}
+.login-card h1{letter-spacing:-.02em;margin:.1em 0 .4em}
+.login-card .nota{color:var(--cinza);font-size:.88rem}
+.painel-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.painel-topo h1{letter-spacing:-.02em}
+.mapa-calor{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:520px;margin:12px 0}
+.mapa-calor span{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--borda);border-radius:6px;font-size:.78rem;font-weight:700;color:#111;background:#fff}
+
+</style>
+</head>
+<body>
+<header class="topo">
+  <span class="marca">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjQzQ1MzJFIiBkPSJNNjAgNkMzNCA2IDE0IDI2IDE0IDUxYzAgMzQgNDYgNjMgNDYgNjNzNDYtMjkgNDYtNjNDMTA2IDI2IDg2IDYgNjAgNnoiLz4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNjAgMzAgMzQgNTNoOHYyN2gxNVY2M2g2djE3aDE1VjUzaDhMNjAgMzB6Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1MiIgcj0iNC41IiBmaWxsPSIjQzQ1MzJFIi8+Cjwvc3ZnPgo=" alt="Logo PintsLar" width="34" height="34">
+    <span>Pints<em>Lar</em> · Painel</span>
+  </span>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="rodape"><p>Área privada da PintsLar. Não compartilhe este endereço.</p></footer>
+<script>
+// Núcleo público da PintsLar: só regras que o cliente pode ver.
+// (Categorias, busca, carrinho e formatação. Nada interno aqui.)
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.PintsLarCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var CATEGORIAS = ['Cozinha prática', 'Organização', 'Banheiro',
+    'Limpeza prática', 'Decoração e conforto'];
+  function arredondar(v) { return Math.round(v * 100) / 100; }
+  function normalizar(texto) {
+    return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().trim();
+  }
+  function filtrarProdutos(produtos, busca, categoria) {
+    var termo = normalizar(busca);
+    return (produtos || []).filter(function (p) {
+      if (p.status !== 'publicado') return false;
+      if (categoria && p.categoria !== categoria) return false;
+      if (!termo) return true;
+      return normalizar(p.nome + ' ' + (p.descricao || '') + ' ' +
+        (p.categoria || '')).indexOf(termo) !== -1;
+    });
+  }
+  function totalCarrinho(itens) {
+    var qtd = 0, total = 0;
+    (itens || []).forEach(function (i) {
+      qtd += Number(i.quantidade) || 0;
+      total += (Number(i.preco) || 0) * (Number(i.quantidade) || 0);
+    });
+    return { quantidade: qtd, total: arredondar(total) };
+  }
+  function formatarBRL(v) {
+    return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ',')
+      .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  // Visão pública de um produto: só campos que o cliente pode ver.
+  function produtoPublico(p) {
+    return { id: p.id, nome: p.nome, categoria: p.categoria, preco: p.preco,
+      descricao: p.descricao || '', foto: p.foto || '',
+      prazoDias: p.prazoDias || null, origem: p.origem || '',
+      medidas: p.medidas || '', status: p.status };
+  }
+  // Índice da rotação de destaques: gira em círculo; 0 ou 1 item não gira.
+  function proximoIndice(atual, total, direcao) {
+    total = Number(total) || 0;
+    if (total <= 1) return 0;
+    var passo = direcao < 0 ? -1 : 1;
+    return ((Number(atual) || 0) + passo + total) % total;
+  }
+  return { CATEGORIAS: CATEGORIAS, filtrarProdutos: filtrarProdutos,
+    totalCarrinho: totalCarrinho, formatarBRL: formatarBRL,
+    produtoPublico: produtoPublico, proximoIndice: proximoIndice };
+});
+
+</script>
+<script>
+// Regras internas da PintsLar — só o painel carrega este arquivo.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.PintsLarPainelCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var CATEGORIAS = ['Cozinha prática', 'Organização', 'Banheiro',
+    'Limpeza prática', 'Decoração e conforto'];
+  var TAXAS_GATEWAY = { pix: 0.0099, cartao: 0.0498, boletoFixo: 3.99 };
+  var RESERVA_DEVOLUCAO = 0.05;
+  function arredondar(v) { return Math.round(v * 100) / 100; }
+  function taxaGateway(valor, metodo) {
+    valor = Number(valor) || 0;
+    return metodo === 'boleto' ? TAXAS_GATEWAY.boletoFixo
+      : arredondar(valor * (TAXAS_GATEWAY[metodo] || 0));
+  }
+  function calcularMargem(preco, custo, metodo) {
+    preco = Number(preco) || 0; custo = Number(custo) || 0;
+    var taxa = taxaGateway(preco, metodo || 'pix');
+    var reserva = arredondar(preco * RESERVA_DEVOLUCAO);
+    var margem = arredondar(preco - custo - taxa - reserva);
+    return { preco: arredondar(preco), custo: arredondar(custo),
+      metodo: metodo || 'pix', taxaGateway: taxa, reservaDevolucao: reserva,
+      margem: margem,
+      margemPct: preco > 0 ? arredondar((margem / preco) * 100) : 0,
+      custoPctDoPreco: preco > 0 ? arredondar((custo / preco) * 100) : 0,
+      dentroDaRegra45: preco > 0 && custo <= preco * 0.45 };
+  }
+  function validarProduto(p) {
+    var erros = [];
+    if (!p.nome || p.nome.trim().length < 3) erros.push('Nome do produto é obrigatório.');
+    if (!(Number(p.preco) > 0)) erros.push('Preço de venda precisa ser maior que zero.');
+    if (p.categoria && CATEGORIAS.indexOf(p.categoria) === -1)
+      erros.push('Categoria fora das 5 da PintsLar: ' + p.categoria);
+    if (p.status === 'publicado') {
+      if (!(Number(p.custo) > 0))
+        erros.push('Para publicar, informe o custo real validado no fornecedor.');
+      if (p.estoque != null && Number(p.estoque) <= 0)
+        erros.push('Produto sem estoque não pode ficar publicado.');
+    }
+    return { ok: erros.length === 0, erros: erros };
+  }
+  // Senha do painel (MVP): guarda só o hash SHA-256 com sal, nunca a senha.
+  // Produção exige login de verdade no servidor (Supabase Auth).
+  function gerarSal() {
+    var a = new Uint8Array(16);
+    (typeof crypto !== 'undefined' && crypto.getRandomValues)
+      ? crypto.getRandomValues(a)
+      : a.forEach(function (_, i) { a[i] = Math.floor(Math.random() * 256); });
+    return Array.from(a).map(function (b) {
+      return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  async function hashSenha(senha, sal) {
+    var dados = new TextEncoder().encode(sal + ':' + String(senha));
+    if (typeof crypto !== 'undefined' && crypto.subtle) {
+      var buf = await crypto.subtle.digest('SHA-256', dados);
+      return Array.from(new Uint8Array(buf)).map(function (b) {
+        return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    var h = require('crypto').createHash('sha256');
+    h.update(Buffer.from(dados)); return h.digest('hex');
+  }
+  async function definirSenha(senha) {
+    if (!senha || String(senha).length < 6)
+      throw new Error('A senha precisa de pelo menos 6 caracteres.');
+    var sal = gerarSal();
+    return { sal: sal, hash: await hashSenha(senha, sal),
+             criadoEm: new Date().toISOString() };
+  }
+  async function conferirSenha(senha, registro) {
+    if (!registro || !registro.sal || !registro.hash) return false;
+    return (await hashSenha(senha, registro.sal)) === registro.hash;
+  }
+  return { CATEGORIAS: CATEGORIAS, TAXAS_GATEWAY: TAXAS_GATEWAY,
+    RESERVA_DEVOLUCAO: RESERVA_DEVOLUCAO, taxaGateway: taxaGateway,
+    calcularMargem: calcularMargem, validarProduto: validarProduto,
+    definirSenha: definirSenha, conferirSenha: conferirSenha };
+});
+
+</script>
+<script>
+// Rastreamento anônimo de uso da PintsLar (LGPD: sem dado pessoal).
+// Conta acessos, cliques, buscas e o caminho até o checkout usando só um
+// id anônimo guardado neste aparelho. Nada sai daqui: os eventos ficam no
+// localStorage e a função enviarEvento é o único ponto de saída — quando
+// houver servidor, basta apontar ENDPOINT_EVENTOS para ele.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.PintsLarRastreio = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var CHAVE_EVENTOS = 'pintslar_eventos_v1';
+  var CHAVE_VISITANTE = 'pintslar_visitante_v1';
+  var CHAVE_SESSAO = 'pintslar_sessao_v1';
+  var MAX_EVENTOS = 5000;
+  var ENDPOINT_EVENTOS = null; // futuro servidor de métricas (ainda não existe)
+
+  function novoId(prefixo) {
+    return prefixo + '-' + Date.now().toString(36) + '-' +
+      Math.random().toString(36).slice(2, 10);
+  }
+  function criarEvento(tipo, campos) {
+    campos = campos || {};
+    return {
+      id: novoId('ev'), tipo: tipo,
+      ts: campos.ts || new Date().toISOString(),
+      visitante: campos.visitante || null,
+      sessao: campos.sessao || null,
+      pagina: campos.pagina || '',
+      alvo: campos.alvo || '',
+      area: campos.area || '',
+      pos: campos.pos || null, // {x, y} em % da página, só em clique
+      dados: campos.dados || {}
+    };
+  }
+  function limitar(eventos) {
+    return eventos.length > MAX_EVENTOS
+      ? eventos.slice(eventos.length - MAX_EVENTOS) : eventos;
+  }
+
+  // ---------- Resumo para as métricas (função pura, testável) ----------
+  function resumir(eventos, agora) {
+    eventos = (eventos || []).slice().sort(function (a, b) {
+      return String(a.ts).localeCompare(String(b.ts));
+    });
+    agora = agora || new Date();
+    var hoje = agora.toISOString().slice(0, 10);
+    var visitantes = {}, sessoes = {}, porTipo = {};
+    var acessos = 0, acessosHoje = 0, cliques = 0;
+    var produto = {}, categoria = {}, busca = {}, area = {};
+    var etapas = { visita: {}, produto: {}, carrinho: {}, checkout: {},
+                   pedido: {} };
+    var grade = []; // mapa de calor 10 x 10 (linhas = altura da página)
+    for (var l = 0; l < 10; l++) grade.push([0,0,0,0,0,0,0,0,0,0]);
+    var maiorCelula = 0;
+    var jornadaPorSessao = {};
+
+    eventos.forEach(function (e) {
+      if (e.visitante) visitantes[e.visitante] = 1;
+      if (e.sessao) sessoes[e.sessao] = 1;
+      porTipo[e.tipo] = (porTipo[e.tipo] || 0) + 1;
+      var d = e.dados || {};
+      if (e.tipo === 'visita') {
+        acessos++; if (String(e.ts).slice(0, 10) === hoje) acessosHoje++;
+        if (e.sessao) etapas.visita[e.sessao] = 1;
+      }
+      if (e.tipo === 'clique') {
+        cliques++;
+        if (e.area) area[e.area] = (area[e.area] || 0) + 1;
+        if (e.pos) {
+          var col = Math.min(9, Math.max(0, Math.floor(e.pos.x / 10)));
+          var lin = Math.min(9, Math.max(0, Math.floor(e.pos.y / 10)));
+          grade[lin][col]++;
+          if (grade[lin][col] > maiorCelula) maiorCelula = grade[lin][col];
+        }
+      }
+      if (e.tipo === 'produto_visto') {
+        var nome = d.nome || e.alvo;
+        if (nome) produto[nome] = (produto[nome] || 0) + 1;
+        if (e.sessao) etapas.produto[e.sessao] = 1;
+      }
+      if (e.tipo === 'categoria' && e.alvo)
+        categoria[e.alvo] = (categoria[e.alvo] || 0) + 1;
+      if (e.tipo === 'busca' && d.termo)
+        busca[d.termo] = (busca[d.termo] || 0) + 1;
+      if (e.tipo === 'carrinho_adicionado') {
+        if (d.nome) produto[d.nome] = produto[d.nome] || 0;
+        if (e.sessao) etapas.carrinho[e.sessao] = 1;
+      }
+      if (e.tipo === 'checkout_inicio' && e.sessao)
+        etapas.checkout[e.sessao] = 1;
+      if (e.tipo === 'pedido_registrado' && e.sessao)
+        etapas.pedido[e.sessao] = 1;
+      if (e.sessao) {
+        if (!jornadaPorSessao[e.sessao])
+          jornadaPorSessao[e.sessao] = { sessao: e.sessao, inicio: e.ts,
+            visitante: e.visitante, passos: [] };
+        var j = jornadaPorSessao[e.sessao];
+        var rotulo = e.tipo + (e.alvo ? ': ' + e.alvo : '');
+        if (j.passos[j.passos.length - 1] !== rotulo) j.passos.push(rotulo);
+      }
+    });
+
+    function ranking(mapa) {
+      return Object.keys(mapa).map(function (k) {
+        return { nome: k, total: mapa[k] };
+      }).sort(function (a, b) { return b.total - a.total; });
+    }
+    function qtd(mapa) { return Object.keys(mapa).length; }
+    var funilBase = qtd(etapas.visita);
+    function etapa(rotulo, mapa) {
+      var n = qtd(mapa);
+      return { rotulo: rotulo, sessoes: n,
+        pct: funilBase ? Math.round((n / funilBase) * 100) : 0 };
+    }
+    var jornadas = Object.keys(jornadaPorSessao).map(function (k) {
+      return jornadaPorSessao[k];
+    }).sort(function (a, b) {
+      return String(b.inicio).localeCompare(String(a.inicio));
+    }).slice(0, 10);
+
+    return {
+      totalEventos: eventos.length, acessos: acessos,
+      acessosHoje: acessosHoje, visitantesUnicos: qtd(visitantes),
+      sessoes: qtd(sessoes), cliques: cliques, porTipo: porTipo,
+      funil: [etapa('Visita', etapas.visita),
+              etapa('Viu produto', etapas.produto),
+              etapa('Adicionou ao carrinho', etapas.carrinho),
+              etapa('Iniciou checkout', etapas.checkout),
+              etapa('Registrou pedido', etapas.pedido)],
+      cliquesPorProduto: ranking(produto),
+      cliquesPorCategoria: ranking(categoria),
+      buscas: ranking(busca), cliquesPorArea: ranking(area),
+      mapaCalor: grade, maiorCelula: maiorCelula, jornadas: jornadas
+    };
+  }
+
+  // ---------- Parte do navegador (só roda com window/localStorage) ----------
+  function armazenamento(tipo) {
+    try { return tipo === 'sessao' ? sessionStorage : localStorage; }
+    catch (e) { return null; }
+  }
+  function idGuardado(chave, prefixo, tipo) {
+    var store = armazenamento(tipo);
+    if (!store) return novoId(prefixo);
+    var id = null;
+    try { id = store.getItem(chave); } catch (e) {}
+    if (!id) {
+      id = novoId(prefixo);
+      try { store.setItem(chave, id); } catch (e) {}
+    }
+    return id;
+  }
+  function lerEventos() {
+    var store = armazenamento('local');
+    if (!store) return [];
+    try {
+      var bruto = store.getItem(CHAVE_EVENTOS);
+      var lista = bruto ? JSON.parse(bruto) : [];
+      return Array.isArray(lista) ? lista : [];
+    } catch (e) { return []; }
+  }
+  // Único ponto de saída dos eventos. Hoje grava local; com servidor,
+  // o mesmo evento vai por sendBeacon/fetch sem mudar quem chama.
+  function enviarEvento(evento) {
+    var store = armazenamento('local');
+    if (store) {
+      try {
+        store.setItem(CHAVE_EVENTOS,
+          JSON.stringify(limitar(lerEventos().concat([evento]))));
+      } catch (e) { /* aparelho sem espaço: métrica não trava a loja */ }
+    }
+    if (ENDPOINT_EVENTOS && typeof navigator !== 'undefined' &&
+        navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(ENDPOINT_EVENTOS,
+          JSON.stringify(evento));
+      } catch (e) {}
+    }
+    return evento;
+  }
+  function registrar(tipo, campos) {
+    campos = campos || {};
+    if (!campos.visitante)
+      campos.visitante = idGuardado(CHAVE_VISITANTE, 'visitante', 'local');
+    if (!campos.sessao)
+      campos.sessao = idGuardado(CHAVE_SESSAO, 'sessao', 'sessao');
+    if (!campos.pagina && typeof location !== 'undefined')
+      campos.pagina = location.hash || '#/';
+    return enviarEvento(criarEvento(tipo, campos));
+  }
+  function limparEventos() {
+    var store = armazenamento('local');
+    if (store) { try { store.removeItem(CHAVE_EVENTOS); } catch (e) {} }
+  }
+
+  return { CHAVE_EVENTOS: CHAVE_EVENTOS, MAX_EVENTOS: MAX_EVENTOS,
+    criarEvento: criarEvento, limitar: limitar, resumir: resumir,
+    lerEventos: lerEventos, enviarEvento: enviarEvento,
+    registrar: registrar, limparEventos: limparEventos };
+});
+
+</script>
+<script>
+// PintsLar — painel do Gustavo (privado, com senha).
+// Sem link a partir da loja do cliente. Senha guardada só como hash
+// (MVP local); produção exige login de verdade no servidor/Supabase Auth.
+(function () {
+  'use strict';
+  var C = Object.assign({}, window.PintsLarCore, window.PintsLarPainelCore);
+  var CHAVE = 'pintslar_mvp_v1';
+  var CHAVE_SENHA = 'pintslar_painel_senha_v1';
+  var CHAVE_SESSAO = 'pintslar_painel_sessao';
+  var R = window.PintsLarRastreio;
+
+  // Fila de validação no Dropi (referência interna do painel — NÃO é produto
+  // à venda). Fonte: produtos-validacao.md da pasta da loja.
+  var FILA_VALIDACAO = [
+    ['Kit organizador de geladeira / porta-ovos rolante', 'Cozinha prática', 'R$ 79,90–119,90'],
+    ['Organizador de gaveta modular / colmeia de roupas', 'Organização', 'R$ 69,90–99,90'],
+    ['Escorredor de louça 2 andares / organizador de pia', 'Cozinha prática', 'R$ 99,90–149,90'],
+    ['Potes herméticos (kit) / organizador de despensa', 'Cozinha prática', 'R$ 89,90–139,90'],
+    ['Organizador de banheiro sem furo / prateleira adesiva', 'Banheiro', 'R$ 59,90–89,90'],
+    ['Escova elétrica de limpeza (só com garantia clara)', 'Limpeza prática', 'R$ 99,90–149,90'],
+    ['Cesto de fibra natural / rattan', 'Decoração e conforto', 'R$ 79,90–129,90'],
+    ['Luminária de cerâmica / difusor de aromas', 'Decoração e conforto', 'R$ 89,90–149,90']
+  ];
+
+  function semente() {
+    return { produtos: [], pedidos: [], carrinho: [],
+      preferencias: { fornecedor: 'dropi', gateway: 'mercado_pago' } };
+  }
+  function carregar() {
+    try { var b = localStorage.getItem(CHAVE); if (b) return JSON.parse(b); }
+    catch (e) {}
+    return semente();
+  }
+  var db = carregar();
+  if (!db.preferencias) db.preferencias = { fornecedor: 'dropi', gateway: 'mercado_pago' };
+  function salvar() {
+    try {
+      var atual = carregar();
+      atual.produtos = db.produtos; atual.preferencias = db.preferencias;
+      db.pedidos = atual.pedidos || db.pedidos;
+      db.carrinho = atual.carrinho || db.carrinho;
+      localStorage.setItem(CHAVE, JSON.stringify(atual));
+    } catch (e) {}
+  }
+  // Pedido/evento novo em outra aba atualiza o painel (sem atrapalhar
+  // quem está digitando num formulário).
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== CHAVE && ev.key !== R.CHAVE_EVENTOS) return;
+    if (!desbloqueado()) return;
+    var foco = document.activeElement;
+    if (foco && /INPUT|TEXTAREA|SELECT/.test(foco.tagName)) return;
+    db = carregar();
+    if (!db.preferencias) db.preferencias = { fornecedor: 'dropi', gateway: 'mercado_pago' };
+    telaPainel();
+  });
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var app = document.getElementById('app');
+
+  function registroSenha() {
+    try { var b = localStorage.getItem(CHAVE_SENHA); return b ? JSON.parse(b) : null; }
+    catch (e) { return null; }
+  }
+  function desbloqueado() {
+    try { return sessionStorage.getItem(CHAVE_SESSAO) === '1'; } catch (e) { return false; }
+  }
+  function telaSenha() {
+    var primeiro = !registroSenha();
+    app.innerHTML = '<section class="login"><div class="login-card">' +
+      '<p class="hero-selo">Área do Gustavo</p>' +
+      '<h1>' + (primeiro ? 'Crie a senha do painel' : 'Painel da PintsLar') + '</h1>' +
+      '<p>' + (primeiro
+        ? 'Primeiro acesso: defina a senha que protege produtos, pedidos e margem. Ela fica guardada só como código embaralhado (hash) neste aparelho.'
+        : 'Digite sua senha para entrar. Produtos, pedidos e margem ficam só aqui.') + '</p>' +
+      '<form id="form-senha"><label>Senha <input name="senha" type="password" required minlength="6" autocomplete="' +
+      (primeiro ? 'new-password' : 'current-password') + '"></label>' +
+      (primeiro ? '<label>Repita a senha <input name="confirma" type="password" required minlength="6" autocomplete="new-password"></label>' : '') +
+      '<div id="erro-senha" role="alert"></div>' +
+      '<button type="submit">' + (primeiro ? 'Criar senha e entrar' : 'Entrar no painel') + '</button></form>' +
+      '<p class="nota">Esqueceu a senha? No MVP ela mora neste navegador: limpar os dados do site apaga a senha (e os dados locais da loja).</p>' +
+      '</div></section>';
+    document.getElementById('form-senha').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var f = new FormData(ev.target);
+      var erro = document.getElementById('erro-senha');
+      try {
+        if (primeiro) {
+          if (f.get('senha') !== f.get('confirma'))
+            throw new Error('As senhas não conferem. Tente de novo.');
+          var reg = await C.definirSenha(f.get('senha'));
+          localStorage.setItem(CHAVE_SENHA, JSON.stringify(reg));
+        } else if (!(await C.conferirSenha(f.get('senha'), registroSenha()))) {
+          throw new Error('Senha incorreta.');
+        }
+        sessionStorage.setItem(CHAVE_SESSAO, '1');
+        telaPainel();
+      } catch (e) {
+        erro.innerHTML = '<div class="aviso">' + esc(e.message) + '</div>';
+      }
+    });
+  }
+  function sair() {
+    try { sessionStorage.removeItem(CHAVE_SESSAO); } catch (e) {}
+    telaSenha();
+  }
+
+
+  // ---------- Acessos e uso do site (dados reais do rastreamento) ----------
+  function tabelaRanking(titulo, linhas, vazio) {
+    return '<h3>' + titulo + '</h3>' + (linhas.length
+      ? '<table><tr><th>Item</th><th>Total</th></tr>' + linhas.slice(0, 10)
+          .map(function (l) {
+            return '<tr><td>' + esc(l.nome) + '</td><td>' + l.total + '</td></tr>';
+          }).join('') + '</table>'
+      : '<div class="vazio">' + vazio + '</div>');
+  }
+  function htmlMetricas() {
+    var r = R.resumir(R.lerEventos());
+    var cabeca = '<h2>Acessos e uso do site</h2>' +
+      '<p>Contagem real do que aconteceu na loja neste aparelho/domínio ' +
+      '(rastreamento anônimo, sem dado pessoal). Em produção, com servidor, ' +
+      'estes mesmos eventos chegam de todos os visitantes.</p>' +
+      '<p><button class="secundario" id="btn-atualizar-metricas">Atualizar dados</button> ' +
+      '<button class="secundario" id="btn-limpar-metricas">Limpar dados de uso</button></p>';
+    if (!r.totalEventos)
+      return cabeca + '<div class="vazio">Nenhum acesso registrado ainda. ' +
+        'Abra a loja, navegue e volte aqui: visitas, cliques e o mapa de ' +
+        'uso aparecem com números reais, nada inventado.</div>';
+    var mapa = '<h3>Mapa de uso (onde clicam)</h3>' +
+      '<p>Cada quadradinho é uma área da página (esquerda→direita, ' +
+      'topo→rodapé). Quanto mais forte o terracota, mais cliques ali.</p>' +
+      '<div class="mapa-calor" role="img" aria-label="Mapa de calor de cliques">' +
+      r.mapaCalor.map(function (linha) {
+        return linha.map(function (n) {
+          var forca = r.maiorCelula ? (n / r.maiorCelula) : 0;
+          return '<span title="' + n + ' clique(s)" style="background:rgba(196,83,46,' +
+            (n ? (0.15 + forca * 0.85).toFixed(2) : 0) + ')">' +
+            (n || '') + '</span>';
+        }).join('');
+      }).join('') + '</div>';
+    var jornadas = '<h3>Jornada das últimas sessões</h3>' + (r.jornadas.length
+      ? '<table><tr><th>Quando</th><th>Caminho na loja</th></tr>' +
+        r.jornadas.map(function (j) {
+          return '<tr><td>' + esc(String(j.inicio).slice(0, 16).replace('T', ' ')) +
+            '</td><td>' + esc(j.passos.slice(0, 12).join(' → ')) + '</td></tr>';
+        }).join('') + '</table>'
+      : '<div class="vazio">Nenhuma sessão registrada ainda.</div>');
+    return cabeca +
+      '<div class="kpis">' +
+      '<div class="kpi">Acessos (total)<b>' + r.acessos + '</b></div>' +
+      '<div class="kpi">Acessos hoje<b>' + r.acessosHoje + '</b></div>' +
+      '<div class="kpi">Visitantes únicos<b>' + r.visitantesUnicos + '</b></div>' +
+      '<div class="kpi">Sessões<b>' + r.sessoes + '</b></div>' +
+      '<div class="kpi">Cliques<b>' + r.cliques + '</b></div></div>' +
+      '<h3>Funil: visita → pedido</h3>' +
+      '<table><tr><th>Etapa</th><th>Sessões</th><th>% das visitas</th></tr>' +
+      r.funil.map(function (e) {
+        return '<tr><td>' + esc(e.rotulo) + '</td><td>' + e.sessoes +
+          '</td><td>' + e.pct + '%</td></tr>';
+      }).join('') + '</table>' +
+      mapa +
+      tabelaRanking('Produtos mais vistos', r.cliquesPorProduto,
+        'Nenhum produto visto ainda.') +
+      tabelaRanking('Categorias mais clicadas', r.cliquesPorCategoria,
+        'Nenhuma categoria clicada ainda.') +
+      tabelaRanking('Áreas mais clicadas', r.cliquesPorArea,
+        'Nenhum clique registrado ainda.') +
+      tabelaRanking('Buscas feitas na loja', r.buscas,
+        'Nenhuma busca registrada ainda.') +
+      jornadas;
+  }
+
+  // ---------- Painel ----------
+  function telaPainel() {
+    var pagos = db.pedidos.filter(function (p) { return p.status === 'pago'; });
+    var vendas = pagos.reduce(function (s, p) { return s + p.total; }, 0);
+    var taxas = pagos.reduce(function (s, p) { return s + (p.taxaGatewayEstimada || 0); }, 0);
+    app.innerHTML = '<div class="painel-topo"><h1>Painel da PintsLar</h1>' +
+      '<button class="secundario" id="btn-sair">Sair</button></div>' +
+      '<div class="kpis"><div class="kpi">Vendas pagas<b>' + C.formatarBRL(vendas) + '</b></div>' +
+      '<div class="kpi">Taxas de gateway (est.)<b>' + C.formatarBRL(taxas) + '</b></div>' +
+      '<div class="kpi">Pedidos<b>' + db.pedidos.length + '</b></div>' +
+      '<div class="kpi">Produtos<b>' + db.produtos.length + '</b></div></div>' +
+      htmlMetricas() +
+      '<h2>Produtos</h2>' + (db.produtos.length
+        ? '<table><tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Custo</th>' +
+          '<th>Margem (Pix)</th><th>Status</th><th>Ações</th></tr>' +
+          db.produtos.map(function (p) {
+            var m = C.calcularMargem(p.preco, p.custo, 'pix');
+            return '<tr><td>' + esc(p.nome) + '</td><td>' + esc(p.categoria || '-') + '</td><td>' +
+              C.formatarBRL(p.preco) + '</td><td>' + (p.custo ? C.formatarBRL(p.custo) : '-') +
+              '</td><td>' + C.formatarBRL(m.margem) + ' (' + m.margemPct + '%)</td><td>' +
+              esc(p.status) + '</td><td>' +
+              '<button class="secundario" data-alternar="' + esc(p.id) + '">' +
+              (p.status === 'publicado' ? 'Despublicar' : 'Publicar') + '</button> ' +
+              '<button class="secundario" data-excluir="' + esc(p.id) + '">Excluir</button></td></tr>';
+          }).join('') + '</table>'
+        : '<div class="vazio">Nenhum produto cadastrado ainda — aguardando validação no Dropi.</div>') +
+      '<h3>Cadastrar produto</h3><form id="form-produto">' +
+      '<label>Nome <input name="nome" required maxlength="90"></label>' +
+      '<label>Categoria <select name="categoria">' +
+      C.CATEGORIAS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<label>Preço de venda (R$) <input name="preco" type="number" min="0.01" step="0.01" required></label>' +
+      '<label>Custo validado produto+frete (R$) <input name="custo" type="number" min="0" step="0.01"></label>' +
+      '<label>Estoque no fornecedor <input name="estoque" type="number" min="0" step="1"></label>' +
+      '<label>Prazo de envio (dias úteis) <input name="prazoDias" type="number" min="1" step="1"></label>' +
+      '<label>Origem <input name="origem" placeholder="Ex.: nacional"></label>' +
+      '<label>URL da foto autorizada <input name="foto" type="url" placeholder="https://..."></label>' +
+      '<label>Descrição <textarea name="descricao" rows="3" maxlength="500"></textarea></label>' +
+      '<label>Status <select name="status"><option value="rascunho">Rascunho</option>' +
+      '<option value="publicado">Publicado</option></select></label>' +
+      '<div id="erros-produto" role="alert"></div>' +
+      '<button type="submit">Salvar produto</button></form>' +
+      '<h2>Calculadora de margem</h2><p>Preço − custo − taxa do gateway − reserva de ' +
+      'devolução (5%). Regra da fila: custo+frete até 45% do preço. Taxas de referência ' +
+      'do Mercado Pago (Pix 0,99%, cartão 4,98%, boleto R$ 3,99) — confira na contratação.</p>' +
+      '<form id="form-margem"><label>Preço de venda (R$) <input id="mg-preco" type="number" min="0" step="0.01" value="99.90"></label>' +
+      '<label>Custo produto+frete (R$) <input id="mg-custo" type="number" min="0" step="0.01" value="45"></label>' +
+      '<label>Método <select id="mg-metodo"><option value="pix">Pix</option>' +
+      '<option value="cartao">Cartão</option><option value="boleto">Boleto</option></select></label></form>' +
+      '<div id="mg-resultado" aria-live="polite"></div>' +
+      '<h2>Fila de validação no Dropi</h2><p>Referência interna — estes itens ' +
+      '<strong>não estão à venda</strong>. Só viram produto depois de validar estoque, ' +
+      'custo+frete, prazo, margem, foto autorizada e nota fiscal.</p>' +
+      '<table><tr><th>#</th><th>Buscar no Dropi</th><th>Categoria</th><th>Preço alvo</th></tr>' +
+      FILA_VALIDACAO.map(function (linha, i) {
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(linha[0]) + '</td><td>' +
+          esc(linha[1]) + '</td><td>' + esc(linha[2]) + '</td></tr>';
+      }).join('') + '</table>' +
+      '<h2>Integrações</h2><p>Status honesto: nada está conectado ainda. ' +
+      'Escolher aqui só registra a preferência da loja; a ativação exige conta, ' +
+      'credenciais e teste real de cada integração.</p>' +
+      '<table><tr><th>Tipo</th><th>Serviço</th><th>Status</th><th>Preferência</th></tr>' +
+      [['Fornecedor', 'Dropi (nacional, primeiro)', 'não conectado — aguardando conta/credencial', 'dropi'],
+       ['Fornecedor', 'CJdropshipping', 'não conectado — aguardando conta/credencial', 'cj'],
+       ['Fornecedor', 'DSers / AliExpress', 'não conectado — aguardando conta/credencial', 'dsers'],
+       ['Pagamento', 'Mercado Pago', 'não conectado — aguardando credenciais', 'mercado_pago'],
+       ['Pagamento', 'Asaas', 'não conectado — aguardando credencial', 'asaas'],
+       ['Pagamento', 'Efí (Pix)', 'não conectado — aguardando credencial', 'efi'],
+       ['Pagamento', 'PagBank', 'conector futuro', 'pagbank'],
+       ['Pagamento', 'Pagar.me / iugu', 'conector futuro', 'pagarme_iugu']]
+        .map(function (linha) {
+          var grupo = linha[0] === 'Fornecedor' ? 'fornecedor' : 'gateway';
+          var marcado = db.preferencias[grupo] === linha[3] ? ' checked' : '';
+          return '<tr><td>' + linha[0] + '</td><td>' + linha[1] + '</td><td>' + linha[2] +
+            '</td><td><label><input type="radio" name="' + grupo + '" value="' + linha[3] + '"' +
+            marcado + '> usar este</label></td></tr>';
+        }).join('') + '</table>' +
+      '<h2>Pedidos</h2>' + (db.pedidos.length
+        ? '<table><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Método</th><th>Status</th></tr>' +
+          db.pedidos.map(function (p) {
+            return '<tr><td>' + esc(p.id) + '</td><td>' + esc(p.cliente.nome) + '</td><td>' +
+              C.formatarBRL(p.total) + '</td><td>' + esc(p.metodo) + '</td><td>' + esc(p.status) + '</td></tr>';
+          }).join('') + '</table>'
+        : '<div class="vazio">Nenhum pedido ainda.</div>');
+
+    function recalcularMargem() {
+      var r = C.calcularMargem(document.getElementById('mg-preco').value,
+        document.getElementById('mg-custo').value,
+        document.getElementById('mg-metodo').value);
+      document.getElementById('mg-resultado').innerHTML =
+        '<table><tr><th>Preço de venda</th><td>' + C.formatarBRL(r.preco) + '</td></tr>' +
+        '<tr><th>Custo produto+frete</th><td>− ' + C.formatarBRL(r.custo) +
+        ' (' + r.custoPctDoPreco + '% do preço' +
+        (r.dentroDaRegra45 ? ' — dentro da regra dos 45%' : ' — FORA da regra dos 45%') + ')</td></tr>' +
+        '<tr><th>Taxa do gateway</th><td>− ' + C.formatarBRL(r.taxaGateway) + '</td></tr>' +
+        '<tr><th>Reserva de devolução (5%)</th><td>− ' + C.formatarBRL(r.reservaDevolucao) + '</td></tr>' +
+        '<tr><th><strong>Margem antes de anúncio/impostos</strong></th><td><strong>' +
+        C.formatarBRL(r.margem) + ' (' + r.margemPct + '%)</strong></td></tr></table>';
+    }
+    document.getElementById('form-margem').addEventListener('input', recalcularMargem);
+    recalcularMargem();
+
+    app.querySelectorAll('input[name="fornecedor"], input[name="gateway"]')
+      .forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          db.preferencias[radio.name] = radio.value; salvar();
+        });
+      });
+    document.getElementById('form-produto').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = new FormData(ev.target);
+      var produto = {
+        id: 'prod-' + Date.now(), nome: String(f.get('nome')).trim(),
+        categoria: f.get('categoria'), preco: Number(f.get('preco')),
+        custo: f.get('custo') ? Number(f.get('custo')) : null,
+        estoque: f.get('estoque') === '' ? null : Number(f.get('estoque')),
+        prazoDias: f.get('prazoDias') ? Number(f.get('prazoDias')) : null,
+        origem: String(f.get('origem') || '').trim(),
+        foto: String(f.get('foto') || '').trim(),
+        descricao: String(f.get('descricao') || ''),
+        status: f.get('status'), criadoEm: new Date().toISOString()
+      };
+      var v = C.validarProduto(produto);
+      if (!v.ok) {
+        document.getElementById('erros-produto').innerHTML =
+          '<div class="aviso">' + v.erros.map(esc).join('<br>') + '</div>';
+        return;
+      }
+      db.produtos.push(produto); salvar(); telaPainel();
+    });
+    app.querySelectorAll('[data-alternar]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = db.produtos.find(function (x) { return x.id === b.dataset.alternar; });
+        var novo = p.status === 'publicado' ? 'rascunho' : 'publicado';
+        var v = C.validarProduto(Object.assign({}, p, { status: novo }));
+        if (!v.ok) { alert(v.erros.join('\n')); return; }
+        p.status = novo; salvar(); telaPainel();
+      });
+    });
+    app.querySelectorAll('[data-excluir]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        db.produtos = db.produtos.filter(function (x) { return x.id !== b.dataset.excluir; });
+        salvar(); telaPainel();
+      });
+    });
+      document.getElementById('btn-sair').addEventListener('click', sair);
+    var btnAtualizar = document.getElementById('btn-atualizar-metricas');
+    if (btnAtualizar) btnAtualizar.addEventListener('click', function () {
+      db = carregar(); telaPainel();
+    });
+    var btnLimpar = document.getElementById('btn-limpar-metricas');
+    if (btnLimpar) btnLimpar.addEventListener('click', function () {
+      if (confirm('Apagar todos os dados de uso registrados neste aparelho?')) {
+        R.limparEventos(); telaPainel();
+      }
+    });
+  }
+
+  if (desbloqueado() && registroSenha()) telaPainel(); else telaSenha();
+})();
+
+</script>
+</body>
+</html>
